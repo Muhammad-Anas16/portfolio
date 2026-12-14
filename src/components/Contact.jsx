@@ -16,8 +16,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "your.email@example.com",
-    href: "mailto:your.email@example.com",
+    value: "Muhammad-Anas-16@outlook.com",
+    href: "mailto:Muhammad-Anas-16@outlook.com",
   },
   {
     icon: MapPin,
