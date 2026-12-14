@@ -26,12 +26,7 @@ const App = () => {
         <Hero />
 
         {/* About Section */}
-        <section
-          id="about"
-          className="w-full scroll-mt-20"
-        >
-          <About />
-        </section>
+        <About />
 
         {/* Services Section */}
         <section

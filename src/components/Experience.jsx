@@ -10,7 +10,7 @@ const Experience = () => {
             position: "Full Stack Developer",
             employmentType: "Professional Experience",
             location: "Karachi, Pakistan",
-            duration: "August 2026 — Present",
+            duration: "August 2026 — August 2026 — November 2026",
             description:
                 "Working on real-world enterprise applications, contributing to the development of Energy Management and Plant Maintenance Systems.",
             responsibilities: [
@@ -28,7 +28,7 @@ const Experience = () => {
                 "REST APIs",
                 "BACnet"
             ],
-            current: true
+            current: false
         },
         {
             id: 2,
