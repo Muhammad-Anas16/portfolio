@@ -36,7 +36,7 @@ const Experience = () => {
             position: "Full Stack Developer",
             employmentType: "Personal Projects",
             location: "Karachi, Pakistan",
-            duration: "August 2024 — Present",
+            duration: "August 2024 — August 2025",
             description:
                 "Developed multiple full-stack web applications while building practical expertise in modern web development and the MERN stack.",
             responsibilities: [
@@ -58,7 +58,7 @@ const Experience = () => {
                 "Git",
                 "Vercel"
             ],
-            current: true
+            current: false
         }
     ];
 
