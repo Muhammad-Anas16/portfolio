@@ -1,14 +1,17 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+
 import {
-  ArrowUpRight,
-  Github,
-  ExternalLink,
-  Sparkles,
-  FileText,
-  Globe,
-} from "lucide-react";
+  FiArrowUpRight,
+  FiExternalLink,
+  // FiSparkles,
+  FiFileText,
+  FiGlobe,
+} from "react-icons/fi";
+import { IoSparklesSharp } from "react-icons/io5";
+
+import { FaGithub } from "react-icons/fa";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,7 +31,7 @@ const projects = [
       "MongoDB",
       "AI APIs",
     ],
-    icon: Sparkles,
+    icon: IoSparklesSharp,
     accent: "from-indigo-500/20 to-purple-500/10",
     liveUrl: "",
     githubUrl: "",
@@ -47,7 +50,7 @@ const projects = [
       "MongoDB",
       "AI APIs",
     ],
-    icon: FileText,
+    icon: FiFileText,
     accent: "from-cyan-500/20 to-blue-500/10",
     liveUrl: "",
     githubUrl: "",
@@ -65,7 +68,7 @@ const projects = [
       "Tailwind CSS",
       "Responsive Design",
     ],
-    icon: Globe,
+    icon: FiGlobe,
     accent: "from-violet-500/20 to-indigo-500/10",
     liveUrl: "https://m-anas-portfolio.vercel.app/",
     githubUrl: "",
@@ -73,11 +76,18 @@ const projects = [
   },
 ];
 
-const categories = ["All Projects", "AI & Full Stack", "Frontend"];
+const categories = [
+  "All Projects",
+  "AI & Full Stack",
+  "Frontend",
+];
 
 // Spotlight hover card
 const SpotlightCard = ({ children }) => {
-  const [position, setPosition] = useState({ x: 50, y: 50 });
+  const [position, setPosition] = useState({
+    x: 50,
+    y: 50,
+  });
 
   const handleMouseMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -102,7 +112,9 @@ const SpotlightCard = ({ children }) => {
 
       <div className="pointer-events-none absolute inset-0 rounded-2xl border border-white/10 transition-colors duration-300 group-hover:border-indigo-400/40" />
 
-      <div className="relative z-10 h-full">{children}</div>
+      <div className="relative z-10 h-full">
+        {children}
+      </div>
     </div>
   );
 };
@@ -140,7 +152,7 @@ const ProjectCard = ({ project, index }) => {
                 PROJECT / {project.number}
               </span>
 
-              <ArrowUpRight
+              <FiArrowUpRight
                 size={20}
                 className="absolute right-4 top-4 text-zinc-400 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white"
               />
@@ -188,6 +200,7 @@ const ProjectCard = ({ project, index }) => {
             {/* Project links */}
             {(project.liveUrl || project.githubUrl) && (
               <div className="flex items-center gap-3 border-t border-white/10 pt-5">
+
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -195,7 +208,7 @@ const ProjectCard = ({ project, index }) => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-medium text-indigo-300 transition-colors hover:text-indigo-200"
                   >
-                    <ExternalLink size={15} />
+                    <FiExternalLink size={15} />
                     Live Demo
                   </a>
                 )}
@@ -207,12 +220,14 @@ const ProjectCard = ({ project, index }) => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 transition-colors hover:text-white"
                   >
-                    <Github size={16} />
+                    <FaGithub size={16} />
                     Source Code
                   </a>
                 )}
+
               </div>
             )}
+
           </CardContent>
         </Card>
       </SpotlightCard>
@@ -222,14 +237,15 @@ const ProjectCard = ({ project, index }) => {
 
 // Main Projects Section
 const Projects = () => {
-  const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [activeCategory, setActiveCategory] =
+    useState("All Projects");
 
   const filteredProjects =
     activeCategory === "All Projects"
       ? projects
       : projects.filter(
-          (project) => project.category === activeCategory
-        );
+        (project) => project.category === activeCategory
+      );
 
   return (
     <section
@@ -276,11 +292,10 @@ const Projects = () => {
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
-              className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
-                activeCategory === category
+              className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 ${activeCategory === category
                   ? "border-indigo-400 bg-indigo-500/15 text-indigo-300"
                   : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/20 hover:text-white"
-              }`}
+                }`}
             >
               {category}
             </button>
@@ -318,9 +333,10 @@ const Projects = () => {
             className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 transition-colors hover:text-cyan-300"
           >
             Let's work together
-            <ArrowUpRight size={16} />
+            <FiArrowUpRight size={16} />
           </a>
         </motion.div>
+
       </div>
     </section>
   );
